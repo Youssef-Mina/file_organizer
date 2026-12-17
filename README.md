@@ -1,79 +1,59 @@
-# 📂 File Organizer
+# File Organizer
 
-A simple Python automation script that organizes files in a folder into categorized subfolders based on their file extensions.
+A small Python automation script that sorts the files in a folder into categorized subfolders by file extension.
 
-## ✨ Features
+## Features
 
-* Organizes files automatically into categories:
+- Sorts files into **Images**, **Videos**, **Audios** and **Documents**
+- Creates the category folders automatically if they don't exist
+- Moves unknown file types into an **Others** folder
+- Skips directories so only files are moved
+- Prints a message for each file it moves
 
-  * Images
-  * Videos
-  * Audios
-  * Documents
-* Creates folders automatically if they do not already exist.
-* Moves unknown file types to an **Others** folder.
-* Skips directories to avoid processing folders as files.
-* Displays informative messages while organizing files.
+## Built with
 
-## 🛠️ Built With
+- Python 3
+- `os` and `shutil` (standard library only, nothing to install)
 
-* Python 3
-* `os` module
-* `shutil` module
+## Supported file types
 
-## 📁 Supported File Types
+| Category | Extensions |
+| --- | --- |
+| Images | `.jpg`, `.png`, `.jpeg`, `.gif` |
+| Videos | `.mp4`, `.mkv` |
+| Audios | `.mp3`, `.wav` |
+| Documents | `.pdf`, `.docx`, `.txt` |
 
-| Category  | Extensions                      |
-| --------- | ------------------------------- |
-| Images    | `.jpg`, `.png`, `.jpeg`, `.gif` |
-| Videos    | `.mp4`, `.mkv`                  |
-| Audios    | `.mp3`, `.wav`                  |
-| Documents | `.pdf`, `.docx`, `.txt`         |
-
-## 🚀 How to Run
-
-1. Clone this repository:
+## How to run
 
 ```bash
-git clone https://github.com/your-username/file-organizer.git
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd file-organizer
-```
-
-3. Run the script:
-
-```bash
+git clone https://github.com/Youssef-Mina/file_organizer.git
+cd file_organizer
 python file_organizer.py
 ```
 
-4. Enter the path of the folder you want to organize when prompted.
+Enter the path of the folder to organize when asked, for example:
 
-Example:
-
-```text
+```
 Enter Folder Path: D:\Downloads
 ```
 
-## 📸 Example
+## Example
 
 Before:
 
-```text
+```
 Downloads/
 ├── photo.jpg
 ├── report.pdf
 ├── song.mp3
 ├── movie.mp4
-├── archive.zip
+└── archive.zip
 ```
 
 After:
 
-```text
+```
 Downloads/
 ├── Images/
 │   └── photo.jpg
@@ -83,21 +63,21 @@ Downloads/
 │   └── song.mp3
 ├── Videos/
 │   └── movie.mp4
-├── Others/
-│   └── archive.zip
+└── Others/
+    └── archive.zip
 ```
 
-## 🎯 Future Improvements
+> **Tip:** try it on a copy of a folder first. The script moves files, so it changes the original folder.
 
-* Add support for more file types.
-* Add a graphical user interface (GUI).
-* Allow users to define custom categories.
-* Generate a log file containing all moved files.
+## Ideas for improvement
 
-## 👨‍💻 Author
+- Add support for more file types (for example `.zip`, `.pptx`, `.xlsx`)
+- Match extensions case-insensitively (today `.JPG` is not recognised and goes to Others)
+- Let users define their own categories
+- Add a `--dry-run` option that shows what would move without moving anything
+- Write a log file of every move, so a mistake can be undone
+- Add a simple GUI
 
-**Youssef Minaa**
+## Author
 
----
-
-This project was created as part of my Python learning journey and to practice file handling and automation using Python.
+Youssef Mina, [GitHub](https://github.com/Youssef-Mina). Built to practice file handling and automation in Python.
